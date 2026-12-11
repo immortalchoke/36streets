@@ -1,0 +1,60 @@
+/* Drift Wall (vanilla port of React Bits DriftWall, MIT + Commons Clause, (c) 2026 David Haz) + 36 Streets section */
+.drift-wall{position:relative;width:100%;height:100%;overflow:hidden;perspective:var(--dw-perspective,1200px);perspective-origin:50% 50%;
+  --dw-tile-w:200px;--dw-tile-h:132px;--dw-gap:18px;--dw-radius:14px;--dw-lift:64px;--dw-dim:.55;--dw-gray:0;--dw-overlay:#060010;--dw-edge:40%;
+  -webkit-mask-image:radial-gradient(ellipse 78% 82% at 50% 46%,#000 var(--dw-edge),transparent 100%),linear-gradient(to top,#000 var(--dw-edge),transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:radial-gradient(ellipse 78% 82% at 50% 46%,#000 var(--dw-edge),transparent 100%),linear-gradient(to top,#000 var(--dw-edge),transparent 100%);
+  mask-composite:intersect}
+.drift-wall__plane{position:absolute;top:50%;left:50%;display:flex;flex-direction:row;transform-style:preserve-3d;cursor:pointer;transform-origin:50% 50%;will-change:transform}
+.drift-wall__col{position:relative;width:calc(var(--dw-tile-w) + var(--dw-gap));transform-style:preserve-3d}
+.drift-wall__track{display:flex;flex-direction:column;will-change:transform;transform-style:preserve-3d}
+.drift-wall__tile{position:relative;display:block;width:100%;height:calc(var(--dw-tile-h) + var(--dw-gap));flex:0 0 auto;outline:none;transform-style:preserve-3d}
+/* the card (picture + pen outline) dims and lifts as one; the original does this on __inner */
+.dw-card{position:absolute;inset:calc(var(--dw-gap) / 2);display:block;opacity:var(--dw-dim);transform:translateZ(0);pointer-events:none;
+  transition:transform .42s cubic-bezier(.22,1,.36,1),opacity .42s cubic-bezier(.22,1,.36,1)}
+.drift-wall__inner{position:absolute;inset:0;display:block;border-radius:var(--dw-radius);overflow:hidden;background:#0b0b12;transition:box-shadow .42s cubic-bezier(.22,1,.36,1)}
+.drift-wall__tile img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(var(--dw-gray)) saturate(.92);transition:filter .42s cubic-bezier(.22,1,.36,1);user-select:none;-webkit-user-drag:none}
+.drift-wall__overlay{position:absolute;inset:0;background:var(--dw-overlay);opacity:.42;pointer-events:none;transition:opacity .42s cubic-bezier(.22,1,.36,1)}
+.drift-wall__tile.is-active .dw-card,.drift-wall__tile:focus-visible .dw-card{opacity:1;transform:translateZ(var(--dw-lift))}
+.drift-wall__tile.is-active .drift-wall__inner,.drift-wall__tile:focus-visible .drift-wall__inner{box-shadow:0 24px 60px -18px rgba(0,0,0,.7)}
+.drift-wall__tile.is-active img,.drift-wall__tile:focus-visible img{filter:grayscale(0) saturate(1.05)}
+.drift-wall__tile.is-active .drift-wall__overlay,.drift-wall__tile:focus-visible .drift-wall__overlay{opacity:0}
+.drift-wall__tile:focus-visible .drift-wall__inner{box-shadow:0 24px 60px -18px rgba(0,0,0,.7),0 0 0 2px rgba(255,255,255,.9)}
+@media(prefers-reduced-motion:reduce){.drift-wall__plane,.drift-wall__track{will-change:auto}}
+
+/* pen outline round each picture, boiling through 3 frames like the menu cards */
+.dw-sk{position:absolute;left:-6px;top:-6px;width:calc(100% + 12px);height:calc(100% + 12px);overflow:visible;fill:none;stroke:#FAF1EC;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.dw-sk path{stroke-width:1.6;stroke-opacity:.85}.dw-sk path.p{stroke-width:.9;stroke-opacity:.3;stroke-linecap:butt}.dw-sk path.b{stroke-width:1.1;stroke-opacity:.45}
+.dw-sk g{opacity:0;animation:dwboil .4s infinite}
+.dw-sk g:nth-child(2){animation-delay:-.2667s}.dw-sk g:nth-child(3){animation-delay:-.1333s}
+@keyframes dwboil{0%,33.3%{opacity:1}33.4%,100%{opacity:0}}
+.dw-off .dw-sk g{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.dw-sk g{animation:none}.dw-sk g:first-child{opacity:1}}
+
+/* IG block, inside "Come sip with us" on the yellow plaster (Billy, Dec 10) */
+#story-end #ig{position:relative;margin-top:clamp(56px,8vw,96px)}
+#story-end #ig .ig-head{text-align:center;position:relative;z-index:2}
+#story-end #ig .ig-k{margin:0 0 4px;font:400 clamp(26px,3vw,34px)/1.1 Licorice,"Be Vietnam Pro",cursive;color:rgba(51,49,50,.75)}
+#story-end #ig h3{margin:0 0 16px;font:400 clamp(24px,3.4vw,38px)/1.05 "Dela Gothic One",sans-serif;text-transform:uppercase;text-shadow:.07em .07em 0 #fff;text-wrap:balance}
+#story-end #ig .ig-follow{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:12px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none;margin:0}
+#story-end #ig .ig-follow svg{width:19px;height:19px}
+#story-end #ig .ig-wall{height:600px;margin:clamp(4px,1.5vw,16px) calc(-1 * max(6vw,20px)) 0}
+#story-end #ig .ig-note{margin:8px auto 0;font-size:13px;color:rgba(51,49,50,.7);max-width:none}
+#story-end #ig .dw-sk{stroke:#333132}
+@media(max-width:640px){#story-end #ig .ig-wall{height:460px}}
+/* on the yellow wall the idle tiles dim with the dark overlay instead of see-through opacity (which turned them yellow),
+   and the wall fades out at the bottom as well as the top */
+#story-end #ig .dw-card{opacity:1}
+#story-end #ig .drift-wall__overlay{opacity:.58}
+#story-end #ig .drift-wall__tile.is-active .drift-wall__overlay{opacity:0}
+#story-end #ig .drift-wall{-webkit-mask-image:radial-gradient(ellipse 78% 82% at 50% 50%,#000 var(--dw-edge),transparent 100%),linear-gradient(to bottom,transparent 0,#000 22%,#000 78%,transparent 100%);
+  mask-image:radial-gradient(ellipse 78% 82% at 50% 50%,#000 var(--dw-edge),transparent 100%),linear-gradient(to bottom,transparent 0,#000 22%,#000 78%,transparent 100%)}
+/* Billy, Dec 11: no dark rounded frame round the pictures (pen outline + dark card backing off), and brighter idle tiles */
+#story-end #ig .dw-sk{display:none}
+#story-end #ig .drift-wall__inner{background:transparent;border-radius:0}
+#story-end #ig .drift-wall__tile.is-active .drift-wall__inner,#story-end #ig .drift-wall__tile:focus-visible .drift-wall__inner{box-shadow:0 18px 40px -20px rgba(51,49,50,.45)}
+#story-end #ig .drift-wall__overlay{opacity:.16}
+#story-end #ig .drift-wall__tile img{filter:saturate(1)}
+/* Billy, Dec 11: the handle is the heading, written as typed (no caps) */
+#story-end #ig h3{text-transform:none}
+#story-end #ig .ig-wall.drift-wall{width:auto}
