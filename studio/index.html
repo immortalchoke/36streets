@@ -3006,7 +3006,7 @@ if (localStorage.getItem(KEY + ':pmin')) { app.style.transition = 'none'; setPan
 /* ---------- start: wait for the brand fonts so measuring is exact ---------- */
 $('sample').textContent = B.sampleNote;
 syncUI(); itemsUI(S.tab === 'items');
-const fl = document.createElement('link'); fl.rel = 'stylesheet'; fl.href = B.fontsCss;
+const fl = document.createElement('link'); fl.rel = 'stylesheet'; fl.href = /^https?:/.test(B.fontsCss) ? B.fontsCss : BASE + B.fontsCss;
 const fonts = new Promise(ok => { fl.onload = ok; fl.onerror = ok; document.head.appendChild(fl); }).then(() => Promise.all(B.fontLoads.map(f => document.fonts.load(f, B.fontSample))));
 const logo = fetch(BASE + B.logo.file).then(r => r.text()).then(t => { LOGO = t; }).catch(() => {});
 const tvP = tvBoot();
