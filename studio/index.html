@@ -281,6 +281,7 @@ textarea.fi{resize:vertical;line-height:1.4}
 .den-feat .scene{--cols:2}
 .bgl{position:absolute;inset:0;pointer-events:none}
 .plaster{background:var(--tex) 0 0/72cqmin;mix-blend-mode:hard-light;opacity:var(--pl)}
+.giay{background:var(--gtex) 0 0/60cqmin;mix-blend-mode:hard-light;opacity:calc(var(--pl) * .9)}   /* giấy dó paper wall (Billy, Dec 15) */
 .leaf{inset:-2.2cqw auto auto -1.4cqw;width:72cqw;aspect-ratio:642/382;background:var(--shc);-webkit-mask:var(--la) 0 0/100% 100% no-repeat;mask:var(--la) 0 0/100% 100% no-repeat;mix-blend-mode:multiply;opacity:var(--sh);transform-origin:0 0;z-index:2}   /* shadows: always under photos and text (Billy) */
 .leaf.r{left:auto;right:-1.4cqw;width:50cqw;aspect-ratio:708/405;-webkit-mask-image:var(--lb);mask-image:var(--lb);transform:scaleX(-1);transform-origin:50% 0}
 @container (aspect-ratio < 1.3){.leaf{width:96cqw}.leaf.r{width:84cqw;top:auto;bottom:-14cqh;transform:scale(-1,-1);transform-origin:50% 50%}}
@@ -1247,12 +1248,12 @@ function frame(fmt, list, feats, live, promo) {
     `--pl:${B.surfaces.plaster[light ? 1 : dark ? 2 : 0]};--sh:${B.surfaces.shadowAlpha[dark ? 1 : 0]};--shc:${B.surfaces.shadow[dark ? 1 : 0]};` +
     `--fd:${B.fonts.display};--ft:${B.fonts.tag || B.fonts.label};--fs:${B.fonts.script};--fb:${B.fonts.body};--fl:${B.fonts.label};--dsx:${B.displayShadow};` +
     (B.textures.wood ? B.textures.wood.map((w, k) => `--w${k}:url(${BASE}${w});`).join('') + `--wk:${th.tk};--wa:${B.surfaces.wood[light ? 1 : dark ? 2 : 0]};` : '') +
-    `--tex:url(${BASE}${B.textures.plaster});--la:url(${BASE}${B.textures.leafA});--lb:url(${BASE}${B.textures.leafB});` +
+    `--tex:url(${BASE}${B.textures.plaster});${B.textures.giay ? `--gtex:url(${BASE}${B.textures.giay});` : ''}--la:url(${BASE}${B.textures.leafA});--lb:url(${BASE}${B.textures.leafB});` +
     `--lgw:${B.logo.comp[0] / B.logo.crop[2] * 100}%;--lgh:${B.logo.comp[1] / B.logo.crop[3] * 100}%;--lgx:${-B.logo.crop[0] / B.logo.crop[2] * 100}%;--lgy:${-B.logo.crop[1] / B.logo.crop[3] * 100}%;--lga:${B.logo.crop[2]}/${B.logo.crop[3]};` +
     `--st:${fmt.safe[0]}cqh;--sr:${fmt.safe[1]}cqw;--sb:${fmt.safe[2]}cqh;--sl:${fmt.safe[3]}cqw;` +
     `--ptk:${paperInk(th).tk};--phd:${paperInk(th).hd};--tg:${light || dark ? th.hd : '#FFFBF7'}`;
   const ctr = {i: 1};
-  const bgs = (S.wall === 'plaster' ? '<div class="bgl plaster"></div>' : S.wall === 'wood' && B.textures.wood ? '<div class="bgl wood"></div>' : '') + (S.shade === 'tree' ? '<div class="bgl leaf"></div><div class="bgl leaf r"></div>' : '');
+  const bgs = (S.wall === 'plaster' ? '<div class="bgl plaster"></div>' : S.wall === 'giay' && B.textures.giay ? '<div class="bgl giay"></div>' : S.wall === 'wood' && B.textures.wood ? '<div class="bgl wood"></div>' : '') + (S.shade === 'tree' ? '<div class="bgl leaf"></div><div class="bgl leaf r"></div>' : '');
   const tone = promo && S.tone !== 'off' && B.textures.paper ? `<div class="bgl tone ${S.tone}" style="--pp:url(${BASE}${B.textures.paper});--pf:${B.textures.paperFill || '#ECE8E1'}"></div>` : '';
   const il = (B.illustrations || []).find(x => x.id === S.illo);
   const ps = promo ? paperSide() : '', illo = il ? `<div class="bgl illo" data-il="${il.id}" data-w="${fmt.w}" data-h="${fmt.h}"${ps ? ` data-tone="${ps}" data-pink="${paperInk(th).tk}"` : ''} style="--ic:${th.tk};--io:${promo ? .45 : .24}"></div>` : '';
@@ -1706,7 +1707,7 @@ function syncUI() {
   $('illoSeg').innerHTML = [['none', 'None'], ...ILLOS.map(x => [x.id, x.n])].map(([v, n]) => `<button type="button" data-v="${v}" aria-pressed="${S.illo === v}"><span class="vi${v === 'none' ? ' ic' : ' vs'}"${v === 'none' ? '' : ` data-il="${v}"`}>${v === 'none' ? ICONS.enone : ''}</span><span class="vl">${esc(n)}</span></button>`).join('');
   { const ink = getComputedStyle(document.body).color; for (const e of $('illoSeg').querySelectorAll('.vs')) { const il = ILLOS.find(x => x.id === e.dataset.il); illoMask(il, 240, 160, ink, '', '').then(u => { e.style.backgroundImage = `url(${u})`; }); } }
   { const th = THEMES[S.th], light = !!th.light, dark = !!th.dark, k = light ? 1 : dark ? 2 : 0;   // background swatches: the real textures on the current theme's wall
-    $('wallSeg').innerHTML = [['plain', 'Plain', ''], ['plaster', 'Plaster', `<i style="background:url(${BASE}${B.textures.plaster}) 0 0/140px;mix-blend-mode:hard-light;opacity:${B.surfaces.plaster[k]}"></i>`], ...(B.textures.wood ? [['wood', 'Wood', `<i style="background:${th.tk};-webkit-mask:url(${BASE}${B.textures.wood[0]}) 0 0/90px repeat;mask:url(${BASE}${B.textures.wood[0]}) 0 0/90px repeat;opacity:${Math.min(.5, B.surfaces.wood[k] * 3)}"></i>`]] : [])]
+    $('wallSeg').innerHTML = [['plain', 'Plain', ''], ['plaster', 'Plaster', `<i style="background:url(${BASE}${B.textures.plaster}) 0 0/140px;mix-blend-mode:hard-light;opacity:${B.surfaces.plaster[k]}"></i>`], ...(B.textures.giay ? [['giay', 'Paper', `<i style="background:url(${BASE}${B.textures.giay}) 0 0/120px;mix-blend-mode:hard-light;opacity:${B.surfaces.plaster[k] * .9}"></i>`]] : []), ...(B.textures.wood ? [['wood', 'Wood', `<i style="background:${th.tk};-webkit-mask:url(${BASE}${B.textures.wood[0]}) 0 0/90px repeat;mask:url(${BASE}${B.textures.wood[0]}) 0 0/90px repeat;opacity:${Math.min(.5, B.surfaces.wood[k] * 3)}"></i>`]] : [])]
       .map(([v, n, t]) => `<button type="button" data-v="${v}" aria-pressed="${S.wall === v}"><span class="vi vw" style="background:${th.g}">${t}</span><span class="vl">${n}</span></button>`).join(''); }
   $('fmts').innerHTML = FMTS.map(f => `<button type="button" data-f="${f.id}" aria-pressed="${f.id === S.fmt}">${esc(f.name)}</button>`).join('');
   $('themes').innerHTML = THEMES.map((t, k) => `<button type="button" data-t="${k}" aria-pressed="${k === S.th}" aria-label="${esc(t.n)}" title="${esc(t.n)}" style="background:${t.g}"><i style="background:${t.ci};--c2:${t.ci}"></i></button>`).join('');
