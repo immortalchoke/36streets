@@ -5,31 +5,29 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Studio prototype</title>
 <meta name="claude:search" content="A prototype of a white-label, brand-locked digital menu board builder, shown with a Vietnamese coffee counter brand. Pick a layout, density, colour theme and wall background, edit and reorder menu items, and see the same menu reflow for a horizontal TV, a vertical TV, an Instagram post, a Story and a printed page, splitting onto two screens when it runs long. Like a locked-down Canva for menu boards.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="fonts/onest.css" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f5f5f3,#17171a);--ink:light-dark(#1d1d20,#f0f0ee);--mute:light-dark(rgba(29,29,32,.64),rgba(240,240,238,.64));--line:light-dark(rgba(29,29,32,.13),rgba(240,240,238,.14));--well:light-dark(#e7e7e3,#232327);--card:light-dark(#ffffff,#1f1f23)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Onest,system-ui,sans-serif;overflow-x:clip}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid #3A5276;outline-offset:2px}
 
 .top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px max(16px,3vw);background:#1d1d20;color:#f0f0ee}
-.top h1{font:700 20px/1.05 Inter,sans-serif;margin:0;letter-spacing:-.01em}
+.top h1{font:700 20px/1.05 Onest,system-ui,sans-serif;margin:0;letter-spacing:-.01em}
 /* white label (Billy, Dec 14): the brand's own horizontal lockup, then the app name; no brand picker, no description */
 .appbrand{display:flex;align-items:center;gap:14px;min-height:44px}
 .hlogo{display:flex;font-size:13px}.hlogo .lockup .mk{height:2.9em}.hlogo .lockup .wd{height:1.25em}
-.appname{padding-left:14px;border-left:1px solid rgba(240,240,238,.25);font:600 19px/1 Inter,sans-serif;letter-spacing:-.01em;color:#f0f0ee}
+.appname{padding-left:14px;border-left:1px solid rgba(240,240,238,.25);font:600 19px/1 Onest,system-ui,sans-serif;letter-spacing:-.01em;color:#f0f0ee}
 .topact{margin-left:auto;display:flex;gap:8px}
 .tib{display:grid;place-items:center;width:44px;height:44px;min-height:0;padding:0;border-radius:10px;border:1px solid rgba(240,240,238,.3);background:transparent;color:#f0f0ee}
 .tib:hover{background:rgba(240,240,238,.1)}.tib.go{padding:0;border:0;background:#f0f0ee;color:#1d1d20}.tib.go:hover{background:#fff}
 .tib .ic,.tib svg{width:20px;height:20px;display:grid}
 .top p{margin:0;color:rgba(240,240,238,.66);font-size:14px;flex:1 1 220px}
-.go{background:#f0f0ee;color:#1d1d20;border:0;border-radius:10px;min-height:44px;padding:0 18px;font:600 14px/1 Inter,sans-serif}
+.go{background:#f0f0ee;color:#1d1d20;border:0;border-radius:10px;min-height:44px;padding:0 18px;font:600 14px/1 Onest,system-ui,sans-serif}
 .ghost{background:transparent;border:1px solid rgba(240,240,238,.35);color:#f0f0ee;border-radius:10px;min-height:44px;padding:0 14px;font-size:14px}
 
 .app{display:grid;grid-template-columns:76px 360px minmax(0,1fr);min-height:calc(100% - 68px);position:relative;--pe:cubic-bezier(.32,.72,0,1);--pd:.46s;transition:grid-template-columns var(--pd) var(--pe)}
@@ -56,10 +54,10 @@ button{cursor:pointer}
 .panel{padding:16px 16px 28px;border-right:1px solid var(--line);align-content:start}
 .pn{display:grid;gap:8px;align-content:start}
 .pn[hidden]{display:none}
-.pn>h2{font:600 17px/1.2 Inter,sans-serif;margin:0 0 6px}
-.pn>h2.plab{font:600 13px/1.2 Inter,sans-serif;margin:0}   /* Type / Layout section labels (Billy, Dec 14) */
-.pn h3{font:600 13px/1.2 Inter,sans-serif;margin:14px 0 0;padding-top:14px;border-top:1px solid var(--line)}
-.stage>h2{font:600 15px/1.2 Inter,sans-serif;margin:0 0 8px}
+.pn>h2{font:600 17px/1.2 Onest,system-ui,sans-serif;margin:0 0 6px}
+.pn>h2.plab{font:600 13px/1.2 Onest,system-ui,sans-serif;margin:0}   /* Type / Layout section labels (Billy, Dec 14) */
+.pn h3{font:600 13px/1.2 Onest,system-ui,sans-serif;margin:14px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.stage>h2{font:600 15px/1.2 Onest,system-ui,sans-serif;margin:0 0 8px}
 .ic{display:inline-grid;place-items:center;flex:none}.ic svg{width:18px;height:18px;display:block}
 .pick{display:grid;gap:8px}
 .pick button{display:grid;grid-template-columns:40px 1fr;column-gap:12px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px}
@@ -76,7 +74,7 @@ button{cursor:pointer}
 .tog input:checked+i{background:#3A5276}.tog input:checked+i::after{translate:18px 0}
 .tog input:focus-visible+i{outline:3px solid #3A5276;outline-offset:2px}
 .promo{display:grid;justify-items:center;gap:6px;text-align:center;padding:80px 20px;border:1px dashed var(--line);border-radius:14px;background:var(--card)}
-.promo .ic svg{width:34px;height:34px}.promo h2{margin:6px 0 0;font:600 18px/1.2 Inter,sans-serif}.promo p{margin:0;color:var(--mute);font-size:14px}
+.promo .ic svg{width:34px;height:34px}.promo h2{margin:6px 0 0;font:600 18px/1.2 Onest,system-ui,sans-serif}.promo p{margin:0;color:var(--mute);font-size:14px}
 .promo[hidden],.stage [hidden]{display:none}
 .hint{margin:0 0 8px;color:var(--mute);font-size:13px}
 /* Billy (Dec 13): descriptions live in hover tips, not in the panel. A panel hint becomes an (i) on its heading;
@@ -100,7 +98,7 @@ button{cursor:pointer}
 .items{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .gh{display:flex;align-items:center;gap:4px;padding:12px 0 2px;border-radius:8px}
 .gh:first-child{padding-top:2px}
-.gni{flex:1;border:0;background:transparent;font:700 12px/1 Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);padding:6px 4px;border-radius:6px}
+.gni{flex:1;border:0;background:transparent;font:700 12px/1 Onest,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);padding:6px 4px;border-radius:6px}
 .gni:hover,.gni:focus{background:var(--well);color:var(--ink);outline:0}
 .gh .cnt{font-size:12px;color:var(--mute);padding:0 4px}
 .ib{border:0;background:transparent;border-radius:7px;width:30px;height:30px;display:grid;place-items:center;color:var(--mute);padding:0}
@@ -177,7 +175,7 @@ button{cursor:pointer}
 @starting-style{.pop:popover-open{opacity:0;scale:.94}}
 .pop::before{content:"";position:absolute;left:-6px;top:calc(var(--ay,30px) - 6px);width:12px;height:12px;background:#2b2833;rotate:45deg;box-shadow:-1px 1px 0 rgba(255,255,255,.08)}
 .ph2{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}
-.ph2 h3{margin:0;font:600 15px/1.25 Inter,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ph2 h3{margin:0;font:600 15px/1.25 Onest,system-ui,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pk{margin:0;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .al-lead.lg{width:52px;height:52px;border-radius:8px}
 .pop .nmi{color:var(--ink);font-weight:500;font-size:15px;border:1px solid var(--line);border-radius:7px;padding:6px 8px;background:var(--bg)}
@@ -195,7 +193,7 @@ button{cursor:pointer}
 .fhide{display:none!important}
 .ds .dvn{font-weight:inherit;font-style:italic}.ds .dsep{opacity:.6}
 .cell .ds .dvn{display:block}.cell .ds .dsep{display:none}   /* centred grid text: the Vietnamese name gets its own line */.snone{font-size:13px;opacity:.65;margin:4px 2px 10px}
-.phd{display:flex;align-items:center;justify-content:space-between;margin:0 0 6px}.phd h2{font:600 17px/1.2 Inter,sans-serif;margin:0}
+.phd{display:flex;align-items:center;justify-content:space-between;margin:0 0 6px}.phd h2{font:600 17px/1.2 Onest,system-ui,sans-serif;margin:0}
 .plus{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;padding:0}
 .plus:hover,.plus[aria-expanded=true]{background:var(--well)}
 .lv{display:grid;gap:8px}.lv[hidden],.ev[hidden]{display:none}
@@ -214,7 +212,7 @@ button{cursor:pointer}
 @keyframes evin{from{opacity:0;translate:18px 0}}
 @media(prefers-reduced-motion:reduce){.ev.in{animation:none}}
 .eh{display:flex;align-items:center;gap:8px;margin:-4px 0 0 -6px}
-.eh h2{font:600 17px/1.2 Inter,sans-serif;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eh h2{font:600 17px/1.2 Onest,system-ui,sans-serif;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .back{width:36px;height:36px;border:0;border-radius:9px;background:transparent;display:grid;place-items:center;padding:0;flex:none}
 .back:hover{background:var(--well)}.back .ic svg{width:22px;height:22px}
 .epic{display:flex;align-items:center;gap:14px}
@@ -508,15 +506,15 @@ textarea.fi{resize:vertical;line-height:1.4}
 .edh,.eds{position:fixed;z-index:150;pointer-events:none;border:1.5px solid #0D99FF;border-radius:2px}
 .eds{border-width:2px;box-shadow:0 0 0 1px rgba(255,255,255,.6)}
 .edh[hidden],.eds[hidden],.edbar[hidden],.edf[hidden],.addbar[hidden]{display:none}
-.edh b,.eds b{position:absolute;left:-2px;bottom:100%;margin-bottom:3px;background:#0D99FF;color:#fff;font:600 11px/1 Inter,sans-serif;padding:4px 6px;border-radius:4px;white-space:nowrap}
+.edh b,.eds b{position:absolute;left:-2px;bottom:100%;margin-bottom:3px;background:#0D99FF;color:#fff;font:600 11px/1 Onest,system-ui,sans-serif;padding:4px 6px;border-radius:4px;white-space:nowrap}
 .eds b{display:none}
 .edbar{position:fixed;z-index:160;display:flex;gap:2px;align-items:center;background:#1E1E1E;color:#fff;border-radius:10px;padding:4px;box-shadow:0 8px 28px rgba(0,0,0,.28)}
-.edbar button{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:inherit;font:500 12.5px/1 Inter,sans-serif;padding:7px 9px;border-radius:7px;min-height:30px}
+.edbar button{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:inherit;font:500 12.5px/1 Onest,system-ui,sans-serif;padding:7px 9px;border-radius:7px;min-height:30px}
 .edbar button:hover,.edbar button:focus-visible{background:#383838}.edbar button[aria-pressed=true]{background:#0D99FF}
 .edbar .ic{display:inline-flex}.edbar .ic svg,.edbar button svg{width:15px;height:15px}.edbar i{width:1px;align-self:stretch;margin:4px 2px;background:#444}
-.edbar .nm{padding:0 8px 0 6px;color:#9ea3aa;font:600 11px/1 Inter,sans-serif;white-space:nowrap}
+.edbar .nm{padding:0 8px 0 6px;color:#9ea3aa;font:600 11px/1 Onest,system-ui,sans-serif;white-space:nowrap}
 .frame .editing{outline:2px solid #0D99FF;outline-offset:3px;cursor:text;caret-color:#0D99FF}
-.edf{position:fixed;z-index:170;font:600 15px/1.2 Inter,sans-serif;padding:8px 10px;border:2px solid #0D99FF;border-radius:8px;background:#fff;color:#1E1E1E;box-shadow:0 8px 28px rgba(0,0,0,.25);min-width:140px}
+.edf{position:fixed;z-index:170;font:600 15px/1.2 Onest,system-ui,sans-serif;padding:8px 10px;border:2px solid #0D99FF;border-radius:8px;background:#fff;color:#1E1E1E;box-shadow:0 8px 28px rgba(0,0,0,.25);min-width:140px}
 .addbar{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:10px 0 0}
 .addbar button{display:inline-flex;align-items:center;gap:5px;border:1px dashed color-mix(in srgb,var(--mute) 70%,transparent);background:transparent;color:var(--mute);border-radius:999px;padding:6px 11px;font-size:12.5px}
 .addbar button:hover{border-color:#0D99FF;color:#0D99FF}.addbar svg{width:14px;height:14px}
